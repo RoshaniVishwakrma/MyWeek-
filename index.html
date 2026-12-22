@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWeek - Weekly Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">My<span>Week.</span></div>
+
+            <nav>
+                <button class="nav-btn active" id="dashboardTab">
+                    Dashboard
+                </button>
+
+                <button class="nav-btn" id="scheduleTab">
+                    Weekly Schedule
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Plan your week, one task at a time.</p>
+                </div>
+
+                <button class="primary-btn" id="addTaskBtn">
+                    + Add Task
+                </button>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboardPage">
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Missed</p>
+                        <h2 id="missedTasks">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-card">
+                    <h3>Weekly Progress</h3>
+
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+
+                    <span id="progressText">0% completed</span>
+                </div>
+
+                <!-- Today's Tasks -->
+                <section class="tasks-section">
+                    <h3>Today's Tasks</h3>
+                    <div id="todayTasks">
+                        <p class="empty-message">
+                            No tasks added yet. Start planning your day!
+                        </p>
+                    </div>
+                </section>
+
+            </section>
+
+            <!-- Weekly Schedule -->
+            <section id="schedulePage" style="display: none;">
+
+                <div class="schedule-grid" id="scheduleGrid">
+                    <!-- Weekly days will appear here -->
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle">Add New Task</h2>
+
+            <form id="taskForm">
+
+                <label for="taskName">Task Name</label>
+                <input
+                    type="text"
+                    id="taskName"
+                    placeholder="Example: Complete Java assignment"
+                    required
+                >
+
+                <label for="taskDay">Day</label>
+                <select id="taskDay" required>
+                    <option value="">Select Day</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+
+                <label for="startTime">Start Time</label>
+                <input type="time" id="startTime" required>
+
+                <label for="endTime">End Time</label>
+                <input type="time" id="endTime">
+
+                <label for="repeatType">Repeat Type</label>
+                <select id="repeatType" required>
+                    <option value="weekly">Repeat Weekly</option>
+                    <option value="once">One Time</option>
+                </select>
+
+                <!-- Date for one-time tasks -->
+                <label for="taskDate">Task Date (for one-time task)</label>
+                <input type="date" id="taskDate">
+
+                <label for="reminderTime">Reminder</label>
+                <select id="reminderTime">
+                    <option value="10">10 minutes before</option>
+                    <option value="5">5 minutes before</option>
+                    <option value="15">15 minutes before</option>
+                    <option value="0">At task time</option>
+                </select>
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveTaskBtn"
+                    >
+                        Save Task
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
